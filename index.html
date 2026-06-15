@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATLS | Template Instagram</title>
+  <style>
+    :root {
+      --red: #b9201b;
+      --red-dark: #71110f;
+      --ink: #18120f;
+      --muted: #64564e;
+      --paper: #fff8ed;
+      --cream: #f2dfc4;
+      --green: #263d31;
+      --blue: #263b52;
+      --line: rgba(24, 18, 15, .14);
+      --shadow: 0 20px 48px rgba(42, 20, 10, .16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(185, 32, 27, .10), transparent 34%),
+        linear-gradient(180deg, #fffdf8, var(--paper) 54%, #e4c5a1);
+    }
+
+    body { padding: 20px; }
+
+    button, input, select, textarea { font: inherit; }
+
+    .shell {
+      width: min(100%, 1240px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(310px, 420px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: rgba(255, 248, 237, .94);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+    }
+
+    .controls {
+      position: sticky;
+      top: 18px;
+      padding: 20px;
+    }
+
+    .preview {
+      padding: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--red-dark);
+      font-size: 24px;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .sub {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.35;
+      font-size: 14px;
+    }
+
+    .form {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--red-dark);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid rgba(113, 17, 15, .22);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .84);
+      color: var(--ink);
+      padding: 12px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 108px;
+      resize: vertical;
+      line-height: 1.35;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(185, 32, 27, .14);
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 82px 1fr 54px;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid rgba(113, 17, 15, .12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .52);
+    }
+
+    .range-row span,
+    .range-row output {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    input[type="range"] {
+      padding: 0;
+      accent-color: var(--red);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    button {
+      min-height: 46px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-weight: 950;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: var(--red);
+      color: white;
+    }
+
+    .secondary {
+      color: var(--red-dark);
+      background: #fff;
+      border-color: var(--line);
+    }
+
+    .canvas-wrap {
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+    }
+
+    canvas {
+      width: min(100%, 620px);
+      height: auto;
+      display: block;
+      background: #ead6b8;
+      box-shadow: var(--shadow);
+    }
+
+    .format-note {
+      margin: 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 960px) {
+      body { padding: 12px; }
+      .shell { grid-template-columns: 1fr; }
+      .controls { position: static; }
+    }
+
+    @media (max-width: 560px) {
+      .grid2, .actions { grid-template-columns: 1fr; }
+      .range-row { grid-template-columns: 70px 1fr 48px; }
+      h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="panel controls" aria-label="Controlli template">
+      <div class="brand">
+        <img src="assets/logo-atls.png" alt="Logo ATLS">
+        <div>
+          <h1>Template IG ATLS</h1>
+          <p class="sub">Preset pronti per gare, comitato e giovani. Modifica i testi e scarica il PNG.</p>
+        </div>
+      </div>
+
+      <form class="form">
+        <label>Preset
+          <select id="preset">
+            <optgroup label="Gare">
+              <option value="gara-cantonale">Copertina gara - risultati ticinesi</option>
+            </optgroup>
+            <optgroup label="Comitato">
+              <option value="loris-dipietro">Loris Di Pietro - Presidente</option>
+              <option value="paolo-donelli">Paolo Donelli - Vice presidente</option>
+              <option value="ruth-crotta">Ruth Crotta - Segretaria</option>
+              <option value="robin-crotta">Robin Crotta - Responsabile tecnico</option>
+              <option value="oscar-facchini">Oscar Facchini - Membro comitato</option>
+              <option value="boris-baroni">Boris Baroni - Responsabile sviluppo</option>
+            </optgroup>
+            <optgroup label="Giovani">
+              <option value="giovani-gruppo">Giovani ATLS - gruppo</option>
+              <option value="giovane-1">Giovane lottatore 1</option>
+              <option value="giovane-2">Giovane lottatore 2</option>
+              <option value="giovane-3">Giovane lottatore 3</option>
+            </optgroup>
+          </select>
+        </label>
+
+        <div class="grid2">
+          <label>Modello
+            <select id="mode">
+              <option value="gara">Copertina gara</option>
+              <option value="persona">Scheda persona</option>
+              <option value="giovani">Giovani lottatori</option>
+            </select>
+          </label>
+          <label>Formato
+            <select id="format">
+              <option value="feed">Feed 4:5 - 1080x1350</option>
+              <option value="square">Quadrato - 1080x1080</option>
+              <option value="story">Story/Reel - 1080x1920</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Immagine
+          <select id="imageSelect">
+            <option value="assets/gara-festa.jpg">Gara / festa</option>
+            <option value="assets/lottatori-gruppo.jpg">Lottatori gruppo</option>
+            <option value="assets/giovani-lottatori.jpg">Giovani lottatori</option>
+            <option value="assets/arena-allestimento-cmfg.jpg">Arena in allestimento</option>
+            <option value="assets/comitato-loris-dipietro.png">Comitato - Loris</option>
+            <option value="assets/comitato-paolo-donelli.png">Comitato - Paolo</option>
+            <option value="assets/comitato-ruth-crotta.png">Comitato - Ruth</option>
+            <option value="assets/comitato-robin-crotta.png">Comitato - Robin</option>
+            <option value="assets/comitato-oscar-facchini.png">Comitato - Oscar</option>
+            <option value="assets/comitato-boris-baroni.png">Comitato - Boris</option>
+          </select>
+        </label>
+
+        <label>Carica foto personale
+          <input id="photoInput" type="file" accept="image/*">
+        </label>
+
+        <div class="grid2">
+          <label>Rubrica
+            <input id="eyebrow" value="Gare 2027">
+          </label>
+          <label>Data / luogo
+            <input id="meta" value="20 Settembre - Biasca">
+          </label>
+        </div>
+
+        <label>Titolo / nome
+          <input id="title" value="2a Festa Cantonale Ticinese di Lotta">
+        </label>
+
+        <label>Ruolo / categoria
+          <input id="role" value="Risultati dei nostri ticinesi">
+        </label>
+
+        <label>Testo / nomi
+          <textarea id="bodyText">1b. Robin Crotta
+2a. Boris Baroni
+6c. Matteo Bossi</textarea>
+        </label>
+
+        <label>Testo basso
+          <input id="footer" value="ATLS - Tradizione, forza e passione">
+        </label>
+
+        <div class="grid2">
+          <label>Movimento X
+            <div class="range-row"><span>X</span><input id="panX" type="range" min="-40" max="40" value="0"><output id="panXVal">0</output></div>
+          </label>
+          <label>Movimento Y
+            <div class="range-row"><span>Y</span><input id="panY" type="range" min="-40" max="40" value="0"><output id="panYVal">0</output></div>
+          </label>
+        </div>
+
+        <label>Zoom
+          <div class="range-row"><span>Zoom</span><input id="zoom" type="range" min="100" max="220" value="110"><output id="zoomVal">1.10</output></div>
+        </label>
+
+        <div class="actions">
+          <button class="primary" id="downloadBtn" type="button">Scarica PNG</button>
+          <button class="secondary" id="resetBtn" type="button">Applica preset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel preview" aria-label="Anteprima">
+      <div class="canvas-wrap">
+        <canvas id="poster" width="1080" height="1350"></canvas>
+        <p class="format-note" id="formatNote">Feed 4:5 - 1080 x 1350 px</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const canvas = $("poster");
+    const ctx = canvas.getContext("2d");
+    const cache = new Map();
+    let customImageUrl = "";
+
+    const formats = {
+      feed: { w: 1080, h: 1350, label: "Feed 4:5 - 1080 x 1350 px" },
+      square: { w: 1080, h: 1080, label: "Quadrato - 1080 x 1080 px" },
+      story: { w: 1080, h: 1920, label: "Story/Reel - 1080 x 1920 px" }
+    };
+
+    const presets = {
+      "gara-cantonale": {
+        mode: "gara",
+        image: "assets/gara-festa.jpg",
+        eyebrow: "Gare 2027",
+        meta: "20 Settembre - Biasca",
+        title: "2a Festa Cantonale Ticinese di Lotta",
+        role: "Risultati dei nostri ticinesi",
+        bodyText: "1b. Robin Crotta\n2a. Boris Baroni\n6c. Matteo Bossi",
+        footer: "ATLS - Tradizione, forza e passione",
+        zoom: 112
+      },
+      "loris-dipietro": person("Loris Di Pietro", "Presidente", "Guida associativa, rappresentanza istituzionale e sviluppo strategico.", "assets/comitato-loris-dipietro.png"),
+      "paolo-donelli": person("Paolo Donelli", "Vice presidente", "Supporto al presidente, coordinamento interno e presenza territoriale.", "assets/comitato-paolo-donelli.png"),
+      "ruth-crotta": person("Ruth Crotta", "Segretaria", "Gestione amministrativa, contatti membri e continuita associativa.", "assets/comitato-ruth-crotta.png"),
+      "robin-crotta": person("Robin Crotta", "Responsabile tecnico", "Allenamenti, sviluppo sportivo e accompagnamento dei lottatori.", "assets/comitato-robin-crotta.png"),
+      "oscar-facchini": person("Oscar Facchini", "Membro comitato", "Supporto operativo, deleghe e presenza negli appuntamenti associativi.", "assets/comitato-oscar-facchini.png"),
+      "boris-baroni": person("Boris Baroni", "Responsabile sviluppo", "Sviluppo progetto, nuove partnership e crescita della rete ATLS.", "assets/comitato-boris-baroni.png"),
+      "giovani-gruppo": {
+        mode: "giovani",
+        image: "assets/giovani-lottatori.jpg",
+        eyebrow: "Settore giovani",
+        meta: "Dagli 8 anni",
+        title: "Giovani ATLS",
+        role: "Allenamenti, tecnica e rispetto",
+        bodyText: "Giovane lottatore 1\nGiovane lottatore 2\nGiovane lottatore 3",
+        footer: "Crescere nella lotta svizzera in Ticino",
+        zoom: 112
+      },
+      "giovane-1": young("Giovane lottatore 1"),
+      "giovane-2": young("Giovane lottatore 2"),
+      "giovane-3": young("Giovane lottatore 3")
+    };
+
+    function person(name, role, text, image) {
+      return {
+        mode: "persona",
+        image,
+        eyebrow: "Comitato ATLS",
+        meta: "Associazione Ticinese di Lotta Svizzera",
+        title: name,
+        role,
+        bodyText: text,
+        footer: "Tradizione, forza e rispetto",
+        zoom: 100
+      };
+    }
+
+    function young(name) {
+      return {
+        mode: "giovani",
+        image: "assets/giovani-lottatori.jpg",
+        eyebrow: "Giovani ATLS",
+        meta: "Scheda lottatore",
+        title: name,
+        role: "Giovane lottatore",
+        bodyText: "Categoria: da completare\nAnnata: da completare\nObiettivo: crescere con tecnica e rispetto",
+        footer: "ATLS - Settore giovani",
+        zoom: 126
+      };
+    }
+
+    function applyPreset(key) {
+      const data = presets[key] || presets["gara-cantonale"];
+      $("mode").value = data.mode;
+      $("imageSelect").value = data.image;
+      $("eyebrow").value = data.eyebrow;
+      $("meta").value = data.meta;
+      $("title").value = data.title;
+      $("role").value = data.role;
+      $("bodyText").value = data.bodyText;
+      $("footer").value = data.footer;
+      $("zoom").value = String(data.zoom || 110);
+      $("panX").value = "0";
+      $("panY").value = "0";
+      customImageUrl = "";
+      $("photoInput").value = "";
+      render();
+    }
+
+    function loadImage(src) {
+      if (cache.has(src)) return cache.get(src);
+      const promise = new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+      cache.set(src, promise);
+      return promise;
+    }
+
+    function rect(x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function fillRound(x, y, w, h, r, color) {
+      rect(x, y, w, h, r);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    function drawCover(img, x, y, w, h, zoom, panX, panY) {
+      const base = Math.max(w / img.width, h / img.height) * zoom;
+      const dw = img.width * base;
+      const dh = img.height * base;
+      const dx = x + (w - dw) / 2 + (panX / 100) * Math.max(0, dw - w);
+      const dy = y + (h - dh) / 2 + (panY / 100) * Math.max(0, dh - h);
+      ctx.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function wrapText(text, x, y, maxWidth, lineHeight, maxLines) {
+      const words = String(text || "").split(/\s+/).filter(Boolean);
+      let line = "";
+      let lines = 0;
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? line + " " + words[i] : words[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, y);
+          y += lineHeight;
+          lines += 1;
+          line = words[i];
+          if (maxLines && lines >= maxLines) return y;
+        } else {
+          line = test;
+        }
+      }
+      if (line && (!maxLines || lines < maxLines)) {
+        ctx.fillText(line, x, y);
+        y += lineHeight;
+      }
+      return y;
+    }
+
+    function drawLines(text, x, y, maxWidth, lineHeight) {
+      String(text || "").split("\n").forEach(line => {
+        y = wrapText(line, x, y, maxWidth, lineHeight, 2);
+      });
+      return y;
+    }
+
+    async function drawLogo(x, y, w) {
+      try {
+        const logo = await loadImage("assets/logo-atls.png");
+        const h = w * (logo.height / logo.width);
+        ctx.drawImage(logo, x, y, w, h);
+      } catch (e) {
+        ctx.fillStyle = "#b9201b";
+        ctx.font = "900 34px Inter, sans-serif";
+        ctx.fillText("ATLS", x, y + 38);
+      }
+    }
+
+    function drawCommonFooter(w, h, footer) {
+      ctx.fillStyle = "rgba(255, 248, 237, .88)";
+      ctx.font = "800 25px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(footer || "ATLS").toUpperCase(), w / 2, h - 48);
+      ctx.textAlign = "left";
+    }
+
+    async function render() {
+      const fmt = formats[$("format").value] || formats.feed;
+      canvas.width = fmt.w;
+      canvas.height = fmt.h;
+      $("formatNote").textContent = fmt.label;
+
+      const w = canvas.width;
+      const h = canvas.height;
+      const mode = $("mode").value;
+      const zoom = Number($("zoom").value || 100) / 100;
+      const panX = Number($("panX").value || 0);
+      const panY = Number($("panY").value || 0);
+      $("zoomVal").textContent = zoom.toFixed(2);
+      $("panXVal").textContent = String(panX);
+      $("panYVal").textContent = String(panY);
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#ead6b8";
+      ctx.fillRect(0, 0, w, h);
+
+      const imageSrc = customImageUrl || $("imageSelect").value;
+      try {
+        const img = await loadImage(imageSrc);
+        drawCover(img, 0, 0, w, h, zoom, panX / 2, panY / 2);
+      } catch (e) {
+        ctx.fillStyle = "#f2dfc4";
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      if (mode === "gara") drawRace(w, h);
+      if (mode === "persona") drawPerson(w, h);
+      if (mode === "giovani") drawYouth(w, h);
+      await drawLogo(68, 58, Math.min(170, w * .16));
+      drawCommonFooter(w, h, $("footer").value);
+    }
+
+    function drawRace(w, h) {
+      const pad = Math.max(58, w * .06);
+      const panelW = Math.min(w - pad * 2, 560);
+
+      const wash = ctx.createLinearGradient(0, 0, w, 0);
+      wash.addColorStop(0, "rgba(255, 248, 237, .96)");
+      wash.addColorStop(.50, "rgba(255, 248, 237, .72)");
+      wash.addColorStop(1, "rgba(255, 248, 237, .08)");
+      ctx.fillStyle = wash;
+      ctx.fillRect(0, 0, w, h);
+
+      fillRound(w - pad - 310, pad, 310, 88, 6, "#b9201b");
+      ctx.fillStyle = "white";
+      ctx.font = "950 31px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText($("eyebrow").value.toUpperCase(), w - pad - 155, pad + 56);
+      ctx.textAlign = "left";
+
+      fillRound(pad, pad + 170, panelW, 315, 8, "rgba(255, 248, 237, .94)");
+      ctx.fillStyle = "#71110f";
+      ctx.font = "900 26px Inter, sans-serif";
+      ctx.fillText($("meta").value.toUpperCase(), pad + 34, pad + 222);
+      ctx.fillStyle = "#18120f";
+      ctx.font = "950 54px Inter, sans-serif";
+      wrapText($("title").value.toUpperCase(), pad + 34, pad + 292, panelW - 68, 58, 3);
+
+      const boxY = h - Math.max(430, h * .36);
+      fillRound(pad, boxY, panelW * .86, 260, 8, "rgba(255, 248, 237, .92)");
+      ctx.fillStyle = "#b9201b";
+      ctx.fillRect(pad, boxY, 9, 260);
+      ctx.fillStyle = "#71110f";
+      ctx.font = "900 24px Inter, sans-serif";
+      ctx.fillText($("role").value.toUpperCase(), pad + 34, boxY + 54);
+      ctx.fillStyle = "#18120f";
+      ctx.font = "700 33px Inter, sans-serif";
+      drawLines($("bodyText").value, pad + 34, boxY + 105, panelW * .76, 43);
+    }
+
+    function drawPerson(w, h) {
+      const grad = ctx.createLinearGradient(0, h * .25, 0, h);
+      grad.addColorStop(0, "rgba(24, 18, 15, .08)");
+      grad.addColorStop(.45, "rgba(24, 18, 15, .30)");
+      grad.addColorStop(1, "rgba(24, 18, 15, .86)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = Math.max(60, w * .065);
+      const boxW = w - pad * 2;
+      fillRound(pad, h - 470, boxW, 330, 8, "rgba(255, 248, 237, .94)");
+      ctx.fillStyle = "#b9201b";
+      ctx.font = "950 28px Inter, sans-serif";
+      ctx.fillText($("eyebrow").value.toUpperCase(), pad + 36, h - 410);
+      ctx.fillStyle = "#18120f";
+      ctx.font = "950 72px Inter, sans-serif";
+      wrapText($("title").value.toUpperCase(), pad + 36, h - 326, boxW - 72, 78, 2);
+      ctx.fillStyle = "#71110f";
+      ctx.font = "900 34px Inter, sans-serif";
+      wrapText($("role").value.toUpperCase(), pad + 36, h - 180, boxW - 72, 42, 2);
+
+      ctx.fillStyle = "rgba(255, 255, 255, .90)";
+      ctx.font = "700 30px Inter, sans-serif";
+      wrapText($("bodyText").value, pad + 4, h - 78, boxW, 38, 2);
+    }
+
+    function drawYouth(w, h) {
+      const overlay = ctx.createLinearGradient(0, 0, w, h);
+      overlay.addColorStop(0, "rgba(38, 59, 82, .56)");
+      overlay.addColorStop(.54, "rgba(24, 18, 15, .10)");
+      overlay.addColorStop(1, "rgba(113, 17, 15, .84)");
+      ctx.fillStyle = overlay;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = Math.max(58, w * .06);
+      ctx.fillStyle = "#ffd28c";
+      ctx.font = "950 27px Inter, sans-serif";
+      ctx.fillText($("eyebrow").value.toUpperCase(), pad, h - 500);
+      ctx.fillStyle = "white";
+      ctx.font = "950 76px Inter, sans-serif";
+      wrapText($("title").value.toUpperCase(), pad, h - 410, w - pad * 2, 80, 2);
+      ctx.font = "900 36px Inter, sans-serif";
+      wrapText($("role").value.toUpperCase(), pad, h - 238, w - pad * 2, 44, 2);
+
+      const lines = $("bodyText").value.split("\n").filter(Boolean).slice(0, 5);
+      let y = h - 170;
+      lines.forEach(line => {
+        const text = line.trim();
+        ctx.font = "850 28px Inter, sans-serif";
+        const chipW = Math.min(w - pad * 2, ctx.measureText(text).width + 42);
+        fillRound(pad, y - 34, chipW, 48, 8, "rgba(255, 248, 237, .90)");
+        ctx.fillStyle = "#18120f";
+        ctx.fillText(text, pad + 21, y);
+        y += 58;
+      });
+    }
+
+    function slug(value) {
+      return String(value || "atls-template")
+        .toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+        .slice(0, 60) || "atls-template";
+    }
+
+    $("downloadBtn").addEventListener("click", async () => {
+      await render();
+      canvas.toBlob(blob => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = slug($("title").value) + "-" + $("format").value + ".png";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 800);
+      }, "image/png");
+    });
+
+    $("resetBtn").addEventListener("click", () => applyPreset($("preset").value));
+    $("preset").addEventListener("change", e => applyPreset(e.target.value));
+    $("photoInput").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = event => {
+        customImageUrl = event.target.result;
+        render();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    ["mode", "format", "imageSelect", "eyebrow", "meta", "title", "role", "bodyText", "footer", "panX", "panY", "zoom"]
+      .forEach(id => $(id).addEventListener("input", render));
+    ["mode", "format", "imageSelect"].forEach(id => $(id).addEventListener("change", render));
+
+    applyPreset("gara-cantonale");
+  </script>
+</body>
+</html>
